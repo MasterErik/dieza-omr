@@ -16,7 +16,7 @@ cp .env.example .env
 set -a; . ./.env; set +a
 export OMR_CONFIG_FILE="$PWD/config.yaml"
 export OMR_STATIC_DIR="$PWD/app/static"
-export OMR_MODEL_PATH="$PWD/models/dieza-unet-v3.onnx"
+export OMR_MODEL_PATH="$PWD/models/dieza-unet-v6.onnx"
 export ORT_SHARED_LIBRARY_PATH=/absolute/path/to/libonnxruntime.so
 make build
 ```

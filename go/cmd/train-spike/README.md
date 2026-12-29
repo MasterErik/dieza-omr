@@ -1,6 +1,6 @@
 # Exact v3 GoMLX training spike
 
-This standalone Go 1.27 module imports the existing owned `models/dieza-unet-v3.onnx`, runs one full-network SGD step (all 46 initializers), and validates a separate candidate with ONNX Runtime. It does not change the worker, production model, or `go/go.mod`.
+This standalone Go 1.27 module imports the existing owned `models/dieza-unet-v6.onnx`, runs one full-network SGD step (all 46 initializers), and validates a separate candidate with ONNX Runtime. It does not change the worker, production model, or `go/go.mod`.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ cd go/cmd/train-spike
 # With ORT_SHARED_LIBRARY_PATH already exported:
 sh ./with-converter-patch.sh test -count=1 -v
 sh ./with-converter-patch.sh run . \
-  -model ../../../models/dieza-unet-v3.onnx \
+  -model ../../../models/dieza-unet-v6.onnx \
   -data ../../../.local-data/synth-go-seed42 \
   -out ../../../.local-data/gomlx-spike/candidate.onnx
 ```

@@ -8,7 +8,7 @@
 - `corpus/verified/` содержит небольшие проверочные свидетельства, а не полноценные маски для обучения. При этом независимый эталон для оценки итогового MusicXML на «Сосне — Танееве» уже есть в `testsets/choir/`; результаты записаны в [журнале качества](quality-log.md). Наличие такого эталона не создаёт автоматически размеченные пиксели для обучения.
 - `go/internal/ml/synthsvg.go` даёт совмещённый рендер и маску из MusicXML. Старый незадействованный `SynthSource`/`RenderFn` больше не подставляет grayscale вместо отсутствующей разметки. `augment.go` не создаёт пиксельной разметки.
 - `unet.go` и `weights.go` дают прямой проход U-Net и загрузку `DIEZAUNET` `.bin`. Блоки используют две свёртки 3×3 с BatchNorm в режиме eval и ReLU; ширины 32/64/128/256/512, четыре MaxPool, четыре ConvTranspose с конкатенацией skip-пути и финальная 1×1 свёртка на 24 класса. В продуктовом CLI нет полного цикла обучения. Старые `.bin` веса вынесены из Git; `cmd/unet-test` требует их отдельного предоставления.
-- Активный путь worker для сканов: `processImage` → `ml.PredictONNX` (`segment.go`) → `ONNXSession.Predict` (`onnx.go`) → ORT → softmax/агрегация тайлов → классы → сборка MusicXML. Используется `OMR_MODEL_PATH` (по умолчанию `models/dieza-unet-v3.onnx`); `ort_predict.go` — отдельная обёртка, не путь worker. Worker делит grayscale на 255, дополняет изображение белым до кратности 32 и использует тайлы до 768×768 с перекрытием 128.
+- Активный путь worker для сканов: `processImage` → `ml.PredictONNX` (`segment.go`) → `ONNXSession.Predict` (`onnx.go`) → ORT → softmax/агрегация тайлов → классы → сборка MusicXML. Используется `OMR_MODEL_PATH` (по умолчанию `models/dieza-unet-v6.onnx`); `ort_predict.go` — отдельная обёртка, не путь worker. Worker делит grayscale на 255, дополняет изображение белым до кратности 32 и использует тайлы до 768×768 с перекрытием 128.
 
 ## Входной контракт `train -check-data`
 
@@ -34,7 +34,7 @@ go run ./cmd/train -check-data -data ../.local-data/synth-go-seed42
 
 ## Go-бэкенд и точный ONNX
 
-Проверены protobuf-метаданные `models/dieza-unet-v3.onnx` (SHA-256 `648ac69dd775599963f0dfe6012b2e6c20a2f24b4662ccde0fb528fc1bace10d`): IR 8, opset 17, 46 initializers; 19 Conv, 18 Relu, 4 MaxPool, 4 ConvTranspose, 4 Concat. Отдельных узлов BatchNormalization нет. Точный контракт: float32 NCHW `input[batch,1,H,W]` → необработанные float32 `logits[batch,24,H,W]`, динамические batch/H/W; рабочий путь подаёт batch=1. `logits` не должны содержать softmax. Сохранить узлы, связи, порядок каналов, атрибуты и формы; сравнения лишь имён входа/выхода или количества узлов недостаточно.
+Проверены protobuf-метаданные `models/dieza-unet-v6.onnx` (SHA-256 `d33f2bcce78a088adff8ad653bcc11badcd791aa42909bca2a55add8c00fbee7`): IR 8, opset 17, 46 initializers; 19 Conv, 18 Relu, 4 MaxPool, 4 ConvTranspose, 4 Concat. Отдельных узлов BatchNormalization нет. Точный контракт: float32 NCHW `input[batch,1,H,W]` → необработанные float32 `logits[batch,24,H,W]`, динамические batch/H/W; рабочий путь подаёт batch=1. `logits` не должны содержать softmax. Сохранить узлы, связи, порядок каналов, атрибуты и формы; сравнения лишь имён входа/выхода или количества узлов недостаточно.
 
 [Изолированная GoMLX-проба](../go/cmd/train-spike/README.md) в отдельном модуле Go 1.27 импортировала точный **собственный** граф v3 через `onnx-gomlx` v0.5.34. Без исправления конвертер не строит обратный проход для `ConvTranspose`; локальный патч во временной копии заменяет свёртку с расширением входа явной вставкой нулей и дополнением краёв. Продуктовые зависимости не менялись. Прямой Go `Forward` и текущая ORT-обёртка по-прежнему не дают оптимизатора или экспорта.
 
@@ -52,7 +52,7 @@ go run ./cmd/train -check-data -data ../.local-data/synth-go-seed42
 # Из корня репозитория: инвентаризация, включая незакоммиченные файлы.
 find ml_data -type f | rev | cut -d. -f1 | rev | sort | uniq -c
 find testsets -type f -print
-shasum -a 256 models/dieza-unet-v3.onnx
+shasum -a 256 models/dieza-unet-v6.onnx
 
 cd go
 go test -count=1 ./...
@@ -64,4 +64,4 @@ go build -o "${TMPDIR%/}/omr-train" ./cmd/train
 "${TMPDIR%/}/omr-train" -data ../ml_data              # код 1: trainer не реализован
 ```
 
-Тесты с маленькими PNG-фикстурами проверяют успешную загрузку/гистограмму и отказ при неполных, повреждённых или неправильно закодированных парах; это не обучающие данные. Дополнительно существующая v3 успешно прошла локальный инференс: из `go/`, с `ORT_SHARED_LIBRARY_PATH` на доступный native ORT 1.32.0 и `OMR_MODEL_PATH=../models/dieza-unet-v3.onnx`, команда `go run ./cmd/omr-prof ../corpus/verified/sanctus-clean/system1.png` вывела 11 пиков маски стана. Это smoke старой модели, не запуск нового артефакта или замер качества.
+Тесты с маленькими PNG-фикстурами проверяют успешную загрузку/гистограмму и отказ при неполных, повреждённых или неправильно закодированных парах; это не обучающие данные. Дополнительно прежняя v3 (в репозитории до 29 декабря 2026) успешно прошла локальный инференс: из `go/`, с `ORT_SHARED_LIBRARY_PATH` на доступный native ORT 1.32.0 и `OMR_MODEL_PATH=../models/dieza-unet-v3.onnx`, команда `go run ./cmd/omr-prof ../corpus/verified/sanctus-clean/system1.png` вывела 11 пиков маски стана. Это smoke старой модели, не запуск нового артефакта или замер качества.

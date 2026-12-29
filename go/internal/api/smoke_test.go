@@ -32,7 +32,7 @@ func TestSmoke(t *testing.T) {
 	}
 	model := os.Getenv("OMR_MODEL_PATH")
 	if model == "" {
-		model = filepath.Join(root, "models", "dieza-unet-v3.onnx")
+		model = filepath.Join(root, "models", "dieza-unet-v6.onnx")
 	}
 	if _, err := os.Stat(model); err != nil {
 		t.Fatalf("ONNX model: %v", err)

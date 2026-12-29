@@ -212,7 +212,7 @@ edits/run_<runID>/edit_*.musicxml    правки высоты нот (API)
 | `convert` (ImageMagick) | API — превью для картинок | **не проверяется** ни одним скриптом |
 | `cp` | worker — «рендер» не-PDF | Unix-only |
 | ONNX Runtime (shared lib) | worker через cgo; путь `ORT_SHARED_LIBRARY_PATH` | обязательна |
-| Модель `models/dieza-unet-v3.onnx` | worker; путь `OMR_MODEL_PATH` | обязательна (`runtime-check.sh:24-26`) |
+| Модель `models/dieza-unet-v6.onnx` | worker; путь `OMR_MODEL_PATH` | обязательна (`runtime-check.sh:24-26`) |
 
 ### 5.8. Выкладка и эксплуатация
 

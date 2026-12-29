@@ -11,10 +11,10 @@ import (
 )
 
 // DefaultModelPath — относительный путь к ONNX-весам U-Net по умолчанию.
-const DefaultModelPath = "models/dieza-unet-v3.onnx"
+const DefaultModelPath = "models/dieza-unet-v6.onnx"
 
-// ResolveModelPath возвращает путь к ONNX-модели: OMR_MODEL_PATH → ./models/dieza-unet-v3.onnx →
-// <рядом с бинарником>/../models/dieza-unet-v3.onnx.
+// ResolveModelPath возвращает путь к ONNX-модели: OMR_MODEL_PATH → ./models/dieza-unet-v6.onnx →
+// <рядом с бинарником>/../models/dieza-unet-v6.onnx.
 func ResolveModelPath() string {
 	if modelPath := os.Getenv("OMR_MODEL_PATH"); modelPath != "" {
 		return modelPath
@@ -26,7 +26,7 @@ func ResolveModelPath() string {
 	if err != nil {
 		return DefaultModelPath
 	}
-	return filepath.Join(filepath.Dir(execPath), "..", "models", "dieza-unet-v3.onnx")
+	return filepath.Join(filepath.Dir(execPath), "..", "models", "dieza-unet-v6.onnx")
 }
 
 // CheckModelAvailable проверяет наличие ONNX-модели на диске.

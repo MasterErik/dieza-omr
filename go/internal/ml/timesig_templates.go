@@ -132,7 +132,7 @@ var (
 // файлом пакета (go/internal/ml/data/timesig-templates.npz — работает независимо от
 // текущей рабочей директории, в т.ч. в `go test`, который запускается из каталога
 // пакета, а не из корня репозитория); рабочая директория (models/timesig-templates.npz,
-// как models/dieza-unet-v3.onnx в segment.go/worker.go для боевого запуска из корня);
+// как models/dieza-unet-v6.onnx в segment.go/worker.go для боевого запуска из корня);
 // либо рядом с исполняемым файлом.
 func timesigTemplatesPath() string {
 	if p := os.Getenv("OMR_TIMESIG_TEMPLATES"); p != "" {
