@@ -1,4 +1,4 @@
-# Exact v3 GoMLX training spike
+# Exact v6 GoMLX training spike
 
 This standalone Go 1.27 module imports the existing owned `models/dieza-unet-v6.onnx`, runs one full-network SGD step (all 46 initializers), and validates a separate candidate with ONNX Runtime. It does not change the worker, production model, or `go/go.mod`.
 

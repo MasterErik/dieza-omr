@@ -25,7 +25,7 @@ import (
 
 const side, classes = 32, 24
 const lr, parityTol = 1e-2, 1e-3
-const exactV3SHA = "648ac69dd775599963f0dfe6012b2e6c20a2f24b4662ccde0fb528fc1bace10d"
+const exactV6SHA = "d33f2bcce78a088adff8ad653bcc11badcd791aa42909bca2a55add8c00fbee7"
 
 type result struct {
 	before, after, ortDelta float64
@@ -33,7 +33,7 @@ type result struct {
 }
 
 func main() {
-	source := flag.String("model", "", "existing owned Dieza v3 ONNX")
+	source := flag.String("model", "", "existing owned Dieza v6 ONNX")
 	pair := flag.String("data", "", "directory with tile.png and tile_label.png")
 	dest := flag.String("out", "", "new candidate path (must not exist)")
 	flag.Parse()
@@ -102,7 +102,7 @@ func readModel(path, expectedSHA string) (*protos.ModelProto, error) {
 		return nil, err
 	}
 	if expectedSHA != "" && fmt.Sprintf("%x", sha256.Sum256(raw)) != expectedSHA {
-		return nil, fmt.Errorf("%s: expected exact v3 SHA-256 %s", path, expectedSHA)
+		return nil, fmt.Errorf("%s: expected exact v6 SHA-256 %s", path, expectedSHA)
 	}
 	m := new(protos.ModelProto)
 	if err = proto.Unmarshal(raw, m); err != nil {
@@ -206,7 +206,7 @@ func run(source, pair, dylib, dest string) (r result, err error) {
 	if err != nil {
 		return r, err
 	}
-	original, err := readModel(source, exactV3SHA)
+	original, err := readModel(source, exactV6SHA)
 	if err != nil {
 		return r, err
 	}

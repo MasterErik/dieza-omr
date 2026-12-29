@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestExactV3OneStep(t *testing.T) {
+func TestExactV6OneStep(t *testing.T) {
 	ort := os.Getenv("ORT_SHARED_LIBRARY_PATH")
 	if ort == "" {
 		t.Skip("set ORT_SHARED_LIBRARY_PATH for the exact v6 integration test")
