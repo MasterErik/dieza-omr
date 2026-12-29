@@ -51,6 +51,7 @@ go/cmd/worker      # обработка очереди распознавани�
 go/cmd/evaluate    # сравнение MusicXML (метрики качества)
 go/cmd/omr-bench   # прогон движка по закрытому тесту testsets/closed.json
 go/cmd/notation-check # проверка языка нот на корпусе MusicXML
+go/cmd/notation-write # токены модели чтения → MusicXML
 go/cmd/reader-data # учебный набор модели чтения: токены, деление, удаление повторов
 go/cmd/train       # проверка данных обучения (не обучение)
 go/cmd/omr-*       # диагностика и эксперименты (bars, check, col, cover, debug, prof)
