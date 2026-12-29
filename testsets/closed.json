@@ -1,0 +1,299 @@
+[
+ {
+  "id": "4945676",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/4945676/scan.pdf",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reference": "corpus/lieder/4945676/ref.musicxml"
+ },
+ {
+  "id": "4981984",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/4981984/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/4981984/ref.musicxml"
+ },
+ {
+  "id": "4982465",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/4982465/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/4982465/ref.musicxml"
+ },
+ {
+  "id": "4999332",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/4999332/scan.pdf",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "reference": "corpus/lieder/4999332/ref.musicxml"
+ },
+ {
+  "id": "5001684",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/5001684/scan.pdf",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "reference": "corpus/lieder/5001684/ref.musicxml"
+ },
+ {
+  "id": "5001810",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/5001810/scan.pdf",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "reference": "corpus/lieder/5001810/ref.musicxml"
+ },
+ {
+  "id": "5079512",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/5079512/scan.pdf",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reference": "corpus/lieder/5079512/ref.musicxml"
+ },
+ {
+  "id": "5103323",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/5103323/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/5103323/ref.musicxml"
+ },
+ {
+  "id": "5660581",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/5660581/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/5660581/ref.musicxml"
+ },
+ {
+  "id": "5667967",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/5667967/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/5667967/ref.musicxml"
+ },
+ {
+  "id": "5669853",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/5669853/scan.pdf",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "reference": "corpus/lieder/5669853/ref.musicxml"
+ },
+ {
+  "id": "5799023",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/5799023/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/5799023/ref.musicxml"
+ },
+ {
+  "id": "5946872",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/5946872/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/5946872/ref.musicxml"
+ },
+ {
+  "id": "5979580",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/5979580/scan.pdf",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "reference": "corpus/lieder/5979580/ref.musicxml"
+ },
+ {
+  "id": "6009759",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6009759/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/6009759/ref.musicxml"
+ },
+ {
+  "id": "6258870",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6258870/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/6258870/ref.musicxml"
+ },
+ {
+  "id": "6258930",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6258930/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/6258930/ref.musicxml"
+ },
+ {
+  "id": "6264562",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6264562/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/6264562/ref.musicxml"
+ },
+ {
+  "id": "6592539",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6592539/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/6592539/ref.musicxml"
+ },
+ {
+  "id": "6592662",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6592662/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/6592662/ref.musicxml"
+ },
+ {
+  "id": "6613436",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6613436/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/6613436/ref.musicxml"
+ },
+ {
+  "id": "6614760",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6614760/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/6614760/ref.musicxml"
+ },
+ {
+  "id": "6620454",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6620454/scan.pdf",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reference": "corpus/lieder/6620454/ref.musicxml"
+ },
+ {
+  "id": "6634152",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6634152/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/6634152/ref.musicxml"
+ },
+ {
+  "id": "6669339",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6669339/scan.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "corpus/lieder/6669339/ref.musicxml"
+ },
+ {
+  "id": "6772888",
+  "kind": "voice-piano",
+  "scan": "corpus/lieder/6772888/scan.pdf",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "reference": "corpus/lieder/6772888/ref.musicxml"
+ },
+ {
+  "id": "sosna-taneev",
+  "kind": "choir",
+  "scan": "testsets/choir/scores/sosna-taneev.pdf",
+  "pages": [
+   1,
+   2
+  ],
+  "reference": "testsets/choir/ground_truth/sosna-taneev.musicxml",
+  "note": "Высоты баса в эталоне на ступень выше листа (T-sosna-bass)"
+ },
+ {
+  "id": "viskov-heruvimskaya",
+  "kind": "choir",
+  "scan": "А. Висков - Херувимская песнь.pdf",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reference": "reference/viskov-heruvimskaya-pesn.musicxml"
+ }
+]

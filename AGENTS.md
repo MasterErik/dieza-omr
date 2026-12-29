@@ -49,6 +49,9 @@ Go-модуль (`go.mod`, `go.sum`) находится в `go/` — это ко
 go/cmd/api         # HTTP API сервер
 go/cmd/worker      # обработка очереди распознавания
 go/cmd/evaluate    # сравнение MusicXML (метрики качества)
+go/cmd/omr-bench   # прогон движка по закрытому тесту testsets/closed.json
+go/cmd/notation-check # проверка языка нот на корпусе MusicXML
+go/cmd/reader-data # учебный набор модели чтения: токены, деление, удаление повторов
 go/cmd/train       # проверка данных обучения (не обучение)
 go/cmd/omr-*       # диагностика и эксперименты (bars, check, col, cover, debug, prof)
 go/cmd/dieza-*     # импорт/дамп данных Dieza
@@ -63,6 +66,8 @@ go/internal/worker # логика воркера
 go/internal/filestore # раскладка источников и домиграция имён
 go/internal/probe  # диагностические пробы
 go/internal/evaluate
+go/internal/notation # язык нот: MusicXML ↔ токены, допустимые токены, проверка тактов
+go/internal/readerdata # подготовка данных модели чтения
 go/internal/testutil # кроссплатформенные помощники тестов
 go/internal/dbtest  # одноразовая схема в dieza_omr_test для интеграционных тестов
 ```
